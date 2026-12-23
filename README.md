@@ -8,9 +8,18 @@ Useful for inspection, backup, migration, or integrating Traefik-managed certifi
 ## Features
 
 - Parse `acme.json` produced by Traefik.
-- Extract all stored certificates and private keys.
+- Extract all stored certificates and private keys, whatever the certificate resolver.
 - Export each certificate (and optionally full chain) as PEM files.
 - Organize output per domain for easy consumption.
+
+Each certificate is written to a directory named after its main domain, without the `*.` prefix of a wildcard:
+
+| Main domain        | Output                                               |
+| ------------------ | ---------------------------------------------------- |
+| `mail.example.com` | `mail.example.com/fullchain.pem`, `mail.example.com/privkey.pem` |
+| `*.example.com`    | `example.com/fullchain.pem`, `example.com/privkey.pem` |
+
+If two certificates share the same directory (e.g. `*.example.com` and `example.com`), only the first one in `acme.json` is extracted and a warning is logged.
 
 ---
 
